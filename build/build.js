@@ -77,6 +77,8 @@ for (const [cat, cid, heading] of CATS) {
   const articles = items.map((d, i) => card(d, i + 1)).join('');
   const section = `<section id="${cid}" class="collection"><div class="collection-heading"><h3>${heading}</h3><span>${String(items.length).padStart(2,'0')}<!-- --> <!-- -->${items.length===1?'project':'projects'}</span></div><div class="projects">${articles}</div></section>`;
   idx = idx.replace(new RegExp(`<section id="${cid}" class="collection">.*?</section>`, 's'), section);
+  // homepage category tiles: count comes from the same list, so nothing is edited by hand
+  idx = idx.replace(new RegExp(`(<a href="#${cid}"><span>[^<]*</span><small>)\\d+(</small>)`), `$1${String(items.length).padStart(2,'0')}$2`);
 }
 idx = idx.replace(/<span>\d+<!-- --> SELECTED CONCEPTS<\/span>/, `<span>${all.length}<!-- --> SELECTED CONCEPTS</span>`);
 idx = idx.replace(/(<p class="contact-intro">).*?(<\/p>)/s, `$1${esc(site.contact_intro)}$2`);
