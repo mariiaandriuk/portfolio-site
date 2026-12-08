@@ -77,6 +77,8 @@ for (const [cat, cid, heading] of CATS) {
   const articles = items.map((d, i) => card(d, i + 1)).join('');
   const section = `<section id="${cid}" class="collection"><div class="collection-heading"><h3>${heading}</h3><span>${String(items.length).padStart(2,'0')}<!-- --> <!-- -->${items.length===1?'project':'projects'}</span></div><div class="projects">${articles}</div></section>`;
   idx = idx.replace(new RegExp(`<section id="${cid}" class="collection">.*?</section>`, 's'), section);
+  // homepage category tiles: count comes from the same list, so nothing is edited by hand
+  idx = idx.replace(new RegExp(`(<a href="#${cid}"><span>[^<]*</span><small>)\\d+(</small>)`), `$1${String(items.length).padStart(2,'0')}$2`);
 }
 idx = idx.replace(/<span>\d+<!-- --> SELECTED CONCEPTS<\/span>/, `<span>${all.length}<!-- --> SELECTED CONCEPTS</span>`);
 idx = idx.replace(/(<p class="contact-intro">).*?(<\/p>)/s, `$1${esc(site.contact_intro)}$2`);
@@ -99,6 +101,19 @@ const sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.si
   + '\n</urlset>\n';
 fs.writeFileSync(path.join(OUT, 'sitemap.xml'), sm);
 console.log('sitemap:', smUrls.length, 'urls');
+
+// ---- footer copyright year: current year at build time, kept current in the browser ----
+(function addYear(dir) {
+  for (const e of fs.readdirSync(dir, {withFileTypes: true})) {
+    const f = path.join(dir, e.name);
+    if (e.isDirectory()) { if (e.name !== 'admin' && e.name !== 'assets' && e.name !== '_next') addYear(f); continue; }
+    if (!e.name.endsWith('.html')) continue;
+    let h = fs.readFileSync(f, 'utf8');
+    if (!h.includes('</footer>') || h.includes('data-year')) continue;
+    h = h.replace('</footer>', `<p class="footer-note footer-copy">© <span data-year>${new Date().getFullYear()}</span> Mariia Andriiuk</p><script>document.querySelectorAll("[data-year]").forEach(function(e){e.textContent=new Date().getFullYear()})</script></footer>`);
+    fs.writeFileSync(f, h);
+  }
+})(OUT);
 
 // ---- approved artwork watermarks (source images remain unchanged) ----
 const watermarkFiles = {};
