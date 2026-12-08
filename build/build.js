@@ -102,6 +102,19 @@ const sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.si
 fs.writeFileSync(path.join(OUT, 'sitemap.xml'), sm);
 console.log('sitemap:', smUrls.length, 'urls');
 
+// ---- footer copyright year: current year at build time, kept current in the browser ----
+(function addYear(dir) {
+  for (const e of fs.readdirSync(dir, {withFileTypes: true})) {
+    const f = path.join(dir, e.name);
+    if (e.isDirectory()) { if (e.name !== 'admin' && e.name !== 'assets' && e.name !== '_next') addYear(f); continue; }
+    if (!e.name.endsWith('.html')) continue;
+    let h = fs.readFileSync(f, 'utf8');
+    if (!h.includes('</footer>') || h.includes('data-year')) continue;
+    h = h.replace('</footer>', `<p class="footer-note footer-copy">© <span data-year>${new Date().getFullYear()}</span> Mariia Andriiuk</p><script>document.querySelectorAll("[data-year]").forEach(function(e){e.textContent=new Date().getFullYear()})</script></footer>`);
+    fs.writeFileSync(f, h);
+  }
+})(OUT);
+
 // ---- approved artwork watermarks (source images remain unchanged) ----
 const watermarkFiles = {};
 const watermarkCorners = ['br', 'tl', 'bl', 'tr'];
