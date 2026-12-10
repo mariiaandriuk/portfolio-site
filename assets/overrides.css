@@ -99,3 +99,17 @@ html, body { overflow-x:clip }
   .hero + .fullbleed { margin-top:48px }
   .work .fullbleed { margin-bottom:104px }
 }
+
+/* ---- Project video section (2026-12-10) ---- */
+.project-video { margin:0 0 44px }
+.project-video video { display:block;width:100%;height:auto;background:#0b0b0b;border:1px solid var(--line) }
+.video-caption { display:flex;justify-content:space-between;gap:24px;padding:14px 4px 0;font-size:13px;line-height:1.6;color:#c2c2b8 }
+.video-caption .video-credit { white-space:nowrap }
+.video-credit a { color:inherit;text-decoration:underline;text-underline-offset:2px }
+.video-credit a:hover { color:#efece4 }
+
+@media (max-width:900px) {
+  .project-video { margin-bottom:32px }
+  .video-caption { display:block }
+  .video-caption .video-credit { display:block;margin-top:6px;white-space:normal }
+}
