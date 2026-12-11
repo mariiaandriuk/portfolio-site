@@ -113,3 +113,22 @@ html, body { overflow-x:clip }
   .video-caption { display:block }
   .video-caption .video-credit { display:block;margin-top:6px;white-space:normal }
 }
+
+/* ================= 2026-12-11: mobile + tablet header (all inner pages) ================= */
+@media (max-width:860px){
+  .header{flex-wrap:wrap;gap:9px;align-items:center;padding:15px 22px 11px}
+  .header .wordmark{max-width:none;font-size:12px;letter-spacing:.2em;white-space:nowrap;display:flex;align-items:baseline;gap:10px;line-height:1}
+  .header .wordmark span{font-size:8.5px;letter-spacing:.16em;margin:0}
+  .header nav{width:100%;display:flex;justify-content:space-between;gap:6px;white-space:nowrap}
+  .header nav a{display:inline-flex;padding:6px 0;font-size:9.5px;letter-spacing:.09em}
+}
+@media (max-width:700px){
+  .header nav a{font-size:8.5px!important;letter-spacing:.07em!important}
+}
+@media (max-width:700px){
+  .header{flex-wrap:wrap;gap:9px;align-items:center;padding:15px 22px 11px}
+  .header .wordmark{max-width:none;font-size:11px;letter-spacing:.2em;white-space:nowrap;display:flex;align-items:baseline;gap:9px;line-height:1}
+  .header .wordmark span{font-size:8px;letter-spacing:.16em;margin:0}
+  .header nav{width:100%;display:flex;justify-content:space-between;gap:5px;white-space:nowrap}
+  .header nav a{display:inline-flex;padding:6px 0;font-size:8.5px!important;letter-spacing:.07em!important}
+}
