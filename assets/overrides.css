@@ -142,3 +142,10 @@ html, body { overflow-x:clip }
   .header .wordmark{order:2;width:100%;max-width:none!important;font-size:11px!important;letter-spacing:.2em;white-space:nowrap;display:flex!important;align-items:baseline;gap:9px;line-height:1;padding-top:12px;padding-bottom:6px}
   .header .wordmark span{font-size:8px!important;letter-spacing:.16em!important;margin:0}
 }
+
+/* 2026-12-11: keep the wordmark fully visible on phones (tall serif caps need more than line-height:1) */
+@media (max-width:700px){
+  .header{overflow:visible!important}
+  .header .wordmark{line-height:1.45!important;padding-top:9px!important;padding-bottom:4px!important}
+  .header .wordmark span{line-height:1.2!important}
+}
