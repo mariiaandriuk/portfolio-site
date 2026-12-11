@@ -132,3 +132,13 @@ html, body { overflow-x:clip }
   .header nav{width:100%;display:flex;justify-content:space-between;gap:5px;white-space:nowrap}
   .header nav a{display:inline-flex;padding:6px 0;font-size:8.5px!important;letter-spacing:.07em!important}
 }
+
+/* ================= 2026-12-11: header order on phones, same as the home page =================
+   Nav on top, rule, then MARIIA ANDRIIUK · CONCEPT STUDIO under the line. */
+@media (max-width:700px){
+  .header{border-bottom:0!important;height:auto!important;flex-wrap:wrap!important;gap:0!important;align-items:center;padding:10px 5% 12px!important}
+  .header nav{order:-1;width:100%;display:flex!important;justify-content:space-between;gap:5px;white-space:nowrap;border-bottom:1px solid var(--line);padding-bottom:11px}
+  .header nav a{display:inline-flex!important;padding:0!important;font-size:8.5px!important;letter-spacing:.07em!important}
+  .header .wordmark{order:2;width:100%;max-width:none!important;font-size:11px!important;letter-spacing:.2em;white-space:nowrap;display:flex!important;align-items:baseline;gap:9px;line-height:1;padding-top:12px;padding-bottom:6px}
+  .header .wordmark span{font-size:8px!important;letter-spacing:.16em!important;margin:0}
+}
