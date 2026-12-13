@@ -170,11 +170,13 @@ html, body { overflow-x:clip }
 
 /* Testimonials (built, switched off by data-enabled="false" on #testimonials) */
 .testimonials[hidden] { display: none }
-.testimonials { padding: 96px 24px 0; max-width: 1160px; margin: 0 auto }
+.testimonials { padding: 56px 24px 56px; max-width: 1160px; margin: 0 auto }
+.testimonials .section-heading { margin-bottom: 0 }
 .testimonials-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 32px; margin-top: 40px }
+.testimonials-grid:empty { display: none }
 .testimonial { margin: 0; border-top: 1px solid rgba(205,202,191,.28); padding-top: 24px }
 .testimonial-quote { font-family: var(--serif); font-weight: 400; font-size: 22px; line-height: 1.55; color: #efece4; margin: 0 0 18px }
 .testimonial footer { display: flex; flex-direction: column; gap: 4px }
 .testimonial-name { font-family: var(--sans); font-weight: 500; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: #cdcabf }
 .testimonial-role { font-family: var(--sans); font-weight: 400; font-size: 13px; color: #9d9a92 }
-@media (max-width: 860px) { .testimonials { padding: 56px 20px 0 } .testimonials-grid { grid-template-columns: 1fr; gap: 24px } }
+@media (max-width: 860px) { .testimonials { padding: 40px 20px 40px } .testimonials-grid { grid-template-columns: 1fr; gap: 24px } }
