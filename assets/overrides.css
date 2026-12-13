@@ -149,3 +149,10 @@ html, body { overflow-x:clip }
   .header .wordmark{line-height:1.45!important;padding-top:9px!important;padding-bottom:4px!important}
   .header .wordmark span{line-height:1.2!important}
 }
+
+/* Home intro block under the first screen (2026-12-13) */
+.home-intro { max-width: 820px; margin: 0 auto; padding: 88px 24px 24px }
+.home-intro p { font-family: var(--sans); font-weight: 400; font-size: 16px; line-height: 1.9; color: #cdcabf; margin: 0 }
+@media (max-width: 760px) { .home-intro { padding: 56px 20px 12px } .home-intro p { font-size: 15px } }
+/* Four questions on the services page */
+.sv-faq { margin: 64px 0 0 }
