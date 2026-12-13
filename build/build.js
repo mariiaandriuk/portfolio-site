@@ -130,6 +130,18 @@ console.log('sitemap:', smUrls.length, 'urls');
   }
 })(OUT);
 
+// ---- cache-bust the shared stylesheet so a new deploy reaches browsers immediately ----
+(function bustStylesheet(dir, version) {
+  for (const e of fs.readdirSync(dir, {withFileTypes: true})) {
+    const f = path.join(dir, e.name);
+    if (e.isDirectory()) { if (e.name !== 'admin' && e.name !== 'assets' && e.name !== '_next') bustStylesheet(f, version); continue; }
+    if (!e.name.endsWith('.html')) continue;
+    let h = fs.readFileSync(f, 'utf8');
+    const out = h.replace(/assets\/overrides\.css(\?v=[0-9a-z]+)?"/g, `assets/overrides.css?v=${version}"`);
+    if (out !== h) fs.writeFileSync(f, out);
+  }
+})(OUT, Date.now().toString(36));
+
 // ---- approved artwork watermarks (source images remain unchanged) ----
 const watermarkFiles = {};
 const watermarkCorners = ['br', 'tl', 'bl', 'tr'];
