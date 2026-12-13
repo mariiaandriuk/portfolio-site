@@ -151,8 +151,19 @@ html, body { overflow-x:clip }
 }
 
 /* Home intro block under the first screen (2026-12-13) */
-.home-intro { max-width: 820px; margin: 0 auto; padding: 88px 24px 24px }
+.home-intro { max-width: 1160px; margin: 0 auto; padding: 88px 24px 24px }
 .home-intro p { font-family: var(--sans); font-weight: 400; font-size: 16px; line-height: 1.9; color: #cdcabf; margin: 0 }
 @media (max-width: 760px) { .home-intro { padding: 56px 20px 12px } .home-intro p { font-size: 15px } }
 /* Four questions on the services page */
 .sv-faq { margin: 64px 0 0 }
+
+/* Text + image pairs (2026-12-13) */
+.split { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 48px; align-items: start }
+.split > img { width: 100%; height: auto; display: block; border-radius: 2px }
+.split .sv-faq { grid-template-columns: 1fr; margin: 0 }
+.project-page-sections section.about-wide { grid-column: 1 / -1 }
+.wt-top { align-items: center; margin-bottom: 12px }
+@media (max-width: 860px) {
+  .split { grid-template-columns: 1fr; gap: 24px }
+  .home-intro { padding-top: 56px }
+}
